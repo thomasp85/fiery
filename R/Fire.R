@@ -1433,7 +1433,7 @@ Fire <- R6Class(
         )
         req$otel$set_attribute(
           "server.framework.version",
-          private$SESSION_FRAMEWORK_VERSION
+          as.character(private$SESSION_FRAMEWORK_VERSION)
         )
         req$otel$set_attribute("network.local.address", private$HOST)
         req$otel$set_attribute("network.local.port", private$PORT)
