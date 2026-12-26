@@ -1,5 +1,6 @@
 standard_app <- function(silent = TRUE) {
-  withr::with_seed(1, app <- Fire$new(port = 49925))
+  port <- random_port()
+  withr::with_seed(1, app <- Fire$new(port = port))
   logger <- logger_console("{event}: {message}")
   if (!silent) {
     app$set_logger(logger)
@@ -44,7 +45,7 @@ r_session <- function(silent = TRUE) {
   caller(options(rlang_backtrace_on_error = "none"))
   caller({
     standard_app <- function() {
-      app <- Fire$new(port = 49925)
+      app <- Fire$new(port = random_port())
       logger <- logger_console("{event}: {message}")
       if (!!silent) {
         app$set_logger(function(event, message, request, ...) {
@@ -62,4 +63,8 @@ r_session <- function(silent = TRUE) {
   caller(app <- standard_app())
 
   structure(caller, session = rs)
+}
+
+scrub_port <- function(x) {
+  gsub("127\\.0\\.0\\.1:[0-9]+", "127.0.0.1:<port>", x)
 }

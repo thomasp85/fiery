@@ -15,7 +15,7 @@
     Output
       [1] "🔥 A fiery webserver"                    
       [2] "🔥  💥   💥   💥"                        
-      [3] "🔥           Running on: 127.0.0.1:49925"
+      [3] "🔥           Running on: 127.0.0.1:<port>"
       [4] "🔥     Plugins attached: none"           
       [5] "🔥 Event handlers added: none"           
 
@@ -26,7 +26,7 @@
     Output
       [1] "🔥 A fiery webserver"                    
       [2] "🔥  💥   💥   💥"                        
-      [3] "🔥           Running on: 127.0.0.1:49925"
+      [3] "🔥           Running on: 127.0.0.1:<port>"
       [4] "🔥     Plugins attached: test"           
       [5] "🔥 Event handlers added"                 
       [6] "🔥                start: 1"              
@@ -361,7 +361,7 @@
     Code
       app$ignite()
     Message
-      Fire started at <127.0.0.1:49925> (untraditional_lowbred_americancrocodile)
+      Fire started at <127.0.0.1:<port>> (untraditional_lowbred_americancrocodile)
     Output
       message: 10
 
@@ -416,24 +416,24 @@
     Code
       app$ignite(showcase = TRUE)
     Message
-      Fire started at <127.0.0.1:49925> (untraditional_lowbred_americancrocodile)
-      Open browser at http://127.0.0.1:49925/
+      Fire started at <127.0.0.1:<port>> (untraditional_lowbred_americancrocodile)
+      Open browser at http://127.0.0.1:<port>/
 
 ---
 
     Code
       app$ignite(showcase = "/test")
     Message
-      Fire started at <127.0.0.1:49925> (untraditional_lowbred_americancrocodile)
-      Open browser at http://127.0.0.1:49925/test
+      Fire started at <127.0.0.1:<port>> (untraditional_lowbred_americancrocodile)
+      Open browser at http://127.0.0.1:<port>/test
 
 ---
 
     Code
       app$ignite(showcase = TRUE, block = FALSE)
     Message
-      Fire started at <127.0.0.1:49925> (untraditional_lowbred_americancrocodile)
-      Open browser at http://127.0.0.1:49925/
+      Fire started at <127.0.0.1:<port>> (untraditional_lowbred_americancrocodile)
+      Open browser at http://127.0.0.1:<port>/
 
 # app can be mounted at path
 
