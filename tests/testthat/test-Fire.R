@@ -33,7 +33,7 @@ test_that('Fire objects are printed', {
   skip_on_os("windows") # Windows not a fan of unicode
 
   rs <- r_session()
-  expect_snapshot(print(rs(app$format())))
+  expect_snapshot(print(rs(app$format())), transform = scrub_port)
 
   rs({
     app$attach(list(
@@ -45,7 +45,7 @@ test_that('Fire objects are printed', {
   rs(app$on('request', function(...) {}))
   rs(app$on('request', function(...) {}))
 
-  expect_snapshot(print(rs(app$format())))
+  expect_snapshot(print(rs(app$format())), transform = scrub_port)
 })
 
 test_that('protected events cannot be triggered', {
@@ -491,7 +491,7 @@ test_that('futures can be added and called', {
       server$extinguish()
     }
   })
-  expect_snapshot(app$ignite())
+  expect_snapshot(app$ignite(), transform = scrub_port)
 })
 
 test_that('ignite is blocked during run', {
@@ -561,9 +561,12 @@ test_that('showcase opens a browser', {
   app <- standard_app()
   app$on('cycle-end', function(server, ...) server$extinguish())
 
-  expect_snapshot(app$ignite(showcase = TRUE))
-  expect_snapshot(app$ignite(showcase = "/test"))
-  expect_snapshot(app$ignite(showcase = TRUE, block = FALSE))
+  expect_snapshot(app$ignite(showcase = TRUE), transform = scrub_port)
+  expect_snapshot(app$ignite(showcase = "/test"), transform = scrub_port)
+  expect_snapshot(
+    app$ignite(showcase = TRUE, block = FALSE),
+    transform = scrub_port
+  )
 
   app$extinguish()
   options(oldopt)
@@ -792,4 +795,41 @@ test_that("static file serving works", {
     names(app$.__enclos_env__$private$staticList),
     c("/static", "/static/test")
   )
+})
+
+test_that("random_port returns an available ephemeral port", {
+  httpuv::stopAllServers()
+  p1 <- withr::with_seed(1, random_port())
+  expect_type(p1, "integer")
+  expect_gte(p1, 49152L)
+  expect_lte(p1, 65535L)
+
+  srv <- httpuv::startServer("127.0.0.1", p1, list())
+  on.exit(httpuv::stopServer(srv), add = TRUE)
+
+  p2 <- withr::with_seed(1, random_port())
+  expect_type(p2, "integer")
+  expect_gte(p2, 49152L)
+  expect_lte(p2, 65535L)
+  expect_false(p2 == p1)
+
+  srv2 <- httpuv::startServer("127.0.0.1", p2, list())
+  on.exit(httpuv::stopServer(srv2), add = TRUE)
+  expect_true(!is.null(srv2))
+})
+
+test_that("standard_app uses an available random port", {
+  httpuv::stopAllServers()
+  srv <- tryCatch(
+    httpuv::startServer("127.0.0.1", 49925, list()),
+    error = function(e) NULL
+  )
+  if (!is.null(srv)) {
+    on.exit(httpuv::stopServer(srv), add = TRUE)
+  }
+
+  app <- standard_app()
+  expect_false(app$port == 49925)
+  app$on("cycle-end", function(server, ...) server$extinguish())
+  expect_no_error(app$ignite(silent = TRUE))
 })

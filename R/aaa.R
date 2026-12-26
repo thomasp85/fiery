@@ -22,9 +22,9 @@ globalVariables(
 #'
 #' @keywords internal
 random_port <- function() {
-  low <- 49152
-  high <- 65535
-  as.integer(sample(high - low, 1) + low)
+  low <- 49152L
+  high <- 65535L
+  httpuv::randomPort(low, high)
 }
 
 #' Use a session cookie to store the id of the session
